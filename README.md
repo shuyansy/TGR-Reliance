@@ -111,7 +111,7 @@ If you find this repository useful, please consider giving a star :star: and cit
 @article{shu2026when,
   title={When Does Temporal Grounding Help Video Reasoning?},
   author={Shu, Yan and De Min, Thomas and D'Inc{\`a}, Moreno and Mancini, Massimiliano and Rota, Paolo},
-  journal={arXiv preprint},
+  journal={arXiv preprint arXiv:2611.37452},
   year={2026}
 }
 ```
