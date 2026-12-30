@@ -20,8 +20,12 @@ _SPAN = re.compile(r"\[\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\]")
 
 
 def _answer(text):
-    m = _ANS.findall(text or "")
-    return m[-1] if m else None
+    # Count tags so a malformed or truncated second answer also fails the format gate.
+    tags = (text or "").lower()
+    if tags.count("<answer>") != 1 or tags.count("</answer>") != 1:
+        return None
+    m = _ANS.search(text)
+    return m.group(1) if m else None
 
 
 def _union(spans):
